@@ -1,6 +1,7 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, Button, Image, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function DetayEkrani({ route }) {
     const irk = route.params.irk;
@@ -8,6 +9,7 @@ export default function DetayEkrani({ route }) {
     const [fotolar, setFotolar] = useState([]);
     const [yukleniyor, setYukleniyor] = useState(true);
     const [hata, setHata] = useState(null);
+    const [kayitli, setKayitli] = useState(false);
 
     useEffect(() => {
         Promise.all([
@@ -21,6 +23,25 @@ export default function DetayEkrani({ route }) {
             .catch(() => setHata('Veriler yüklenemedi. İnterneti kontrol edin.'))
             .finally(() => setYukleniyor(false));
     }, [irk]);
+
+    useEffect(() => {
+        AsyncStorage.getItem('kaydedilenler').then((veri) => {
+            const liste = veri ? JSON.parse(veri) : [];
+            setKayitli(liste.includes(irk));
+        });
+    }, [irk]);
+
+    async function kaydetVeyaKaldir() {
+        const veri = await AsyncStorage.getItem('kaydedilenler');
+        let liste = veri ? JSON.parse(veri) : [];
+        if (kayitli) {
+            liste = liste.filter((ad) => ad !== irk);
+        } else {
+            liste.push(irk);
+        }
+        await AsyncStorage.setItem('kaydedilenler', JSON.stringify(liste));
+        setKayitli(!kayitli);
+    }
 
     if (yukleniyor) {
         return (
@@ -42,6 +63,11 @@ export default function DetayEkrani({ route }) {
         <ScrollView contentContainerStyle={styles.kap}>
             <Text style={styles.baslik}>{irk}</Text>
 
+            <Button
+                title={kayitli ? 'Kaydı kaldır' : 'Kaydet'}
+                onPress={kaydetVeyaKaldir}
+            />
+
             <Text style={styles.altBaslik}>Alt Irklar ({altIrklar.length})</Text>
             {altIrklar.length === 0 ? (
                 <Text>Bu ırkın alt ırkı yok.</Text>
@@ -50,7 +76,7 @@ export default function DetayEkrani({ route }) {
             )}
             <Text style={styles.altBaslik}>Fotoğraflar</Text>
             {fotolar.map((url) => (
-                <Image key={url} source={{ uri: url }} resizeMode ="contain" style={styles.foto} />
+                <Image key={url} source={{ uri: url }} resizeMode="contain" style={styles.foto} />
             ))}
         </ScrollView>
     );
