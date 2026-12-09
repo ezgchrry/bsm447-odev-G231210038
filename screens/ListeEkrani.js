@@ -1,12 +1,13 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, ActivityIndicator, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, ActivityIndicator, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
 
 export default function ListeEkrani({
     navigation }) {
     const [irklar, setIrklar] = useState([]);
     const [yukleniyor, setYukleniyor] = useState(true);
     const [hata, setHata] = useState(null);
+    const [arama, setArama] = useState('');
 
     useEffect(() => {
         fetch('https://dog.ceo/api/breeds/list/all')
@@ -32,7 +33,7 @@ export default function ListeEkrani({
         );
     }
 
-    if (hata) {
+       if (hata) {
         return (
             <View style={styles.orta}>
                 <Text>{hata}</Text>
@@ -40,20 +41,31 @@ export default function ListeEkrani({
         );
     }
 
-    return (
-        <FlatList data={irklar}
-            keyExtractor={(item) => item.ad}
-            renderItem={({ item }) => (
+    const suzulmus = irklar.filter((item) =>
+        item.ad.toLowerCase().includes(arama.toLowerCase())
+    );
 
-                <TouchableOpacity
-                    style={styles.satir}
-                    onPress={() => navigation.navigate('Detay', { irk: item.ad })}
-                >
-                    <Text style={styles.ad}>{item.ad}</Text>
-                    <Text>Alt ırk sayısı: {item.altIrklar.length}</Text>
-                </TouchableOpacity>
-            )}
-        />
+        return (
+        <View style={{ flex: 1 }}>
+            <TextInput
+                style={styles.arama}
+                placeholder="Irk ara..."
+                value={arama}
+                onChangeText={setArama}
+            />
+            <FlatList data={suzulmus}
+                keyExtractor={(item) => item.ad}
+                renderItem={({ item }) => (
+                    <TouchableOpacity
+                        style={styles.satir}
+                        onPress={() => navigation.navigate('Detay', { irk: item.ad })}
+                    >
+                        <Text style={styles.ad}>{item.ad}</Text>
+                        <Text>Alt ırk sayısı: {item.altIrklar.length}</Text>
+                    </TouchableOpacity>
+                )}
+            />
+        </View>
     );
 }
 
@@ -61,4 +73,5 @@ const styles = StyleSheet.create({
     orta: { flex:1, justifyContent: 'center', alignItems: 'center'},
     satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd'},
     ad: { fontSize: 18, fontWeight: 'bold', textTransform: 'capitalize'},
+    arama: { margin: 12, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 8 },
 });
