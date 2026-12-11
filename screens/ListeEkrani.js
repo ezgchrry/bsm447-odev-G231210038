@@ -1,6 +1,8 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import { View, Text, FlatList, ActivityIndicator, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
+import PixelResim from '../components/PixelResim';
+import { KOPEK, irkRenkleri } from '../components/Kopekler';
 
 export default function ListeEkrani({
     navigation }) {
@@ -28,12 +30,12 @@ export default function ListeEkrani({
     if (yukleniyor) {
         return (
             <View style={styles.orta}>
-                <ActivityIndicator size="large" />
+                <ActivityIndicator size="large" color="#E8812E" />
             </View>
         );
     }
 
-       if (hata) {
+    if (hata) {
         return (
             <View style={styles.orta}>
                 <Text>{hata}</Text>
@@ -45,7 +47,7 @@ export default function ListeEkrani({
         item.ad.toLowerCase().includes(arama.toLowerCase())
     );
 
-        return (
+    return (
         <View style={{ flex: 1 }}>
             <TextInput
                 style={styles.arama}
@@ -54,14 +56,17 @@ export default function ListeEkrani({
                 onChangeText={setArama}
             />
             <FlatList data={suzulmus}
+                numColumns={2}
+                contentContainerStyle={{ padding: 8 }}
                 keyExtractor={(item) => item.ad}
                 renderItem={({ item }) => (
                     <TouchableOpacity
-                        style={styles.satir}
+                        style={styles.kart}
                         onPress={() => navigation.navigate('Detay', { irk: item.ad })}
                     >
-                        <Text style={styles.ad}>{item.ad}</Text>
-                        <Text>Alt ırk sayısı: {item.altIrklar.length}</Text>
+                        <PixelResim desen={KOPEK} renkler={irkRenkleri(item.ad)} boyut={6} />
+                        <Text style={styles.ad} numberOfLines={1} adjustsFontSizeToFit>{item.ad}</Text>
+                        <Text style={styles.alt}>Alt ırk sayısı: {item.altIrklar.length}</Text>
                     </TouchableOpacity>
                 )}
             />
@@ -70,8 +75,18 @@ export default function ListeEkrani({
 }
 
 const styles = StyleSheet.create({
-    orta: { flex:1, justifyContent: 'center', alignItems: 'center'},
-    satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd'},
-    ad: { fontSize: 18, fontWeight: 'bold', textTransform: 'capitalize'},
-    arama: { margin: 12, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 8 },
+    orta: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    kart: {
+        flex: 1,
+        margin: 6,
+        padding: 14,
+        alignItems: 'center',
+        backgroundColor: '#FFFDF8',
+        borderWidth: 2,
+        borderColor: '#8B5E3C',
+        borderRadius: 12,
+    },
+    ad: { fontSize: 18, fontWeight: 'bold', textTransform: 'capitalize', color: '#4A3222' },
+    alt: { color: '#9C7A5B', marginTop: 2 },
+    arama: { margin: 12, padding: 10, borderWidth: 2, borderColor: '#8B5E3C', borderRadius: 8, color: '#4A3222', backgroundColor: '#FFFDF8' },
 });

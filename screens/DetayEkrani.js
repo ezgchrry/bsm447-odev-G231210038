@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
-import { View, Text, Button, Image, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function DetayEkrani({ route }) {
@@ -46,7 +46,7 @@ export default function DetayEkrani({ route }) {
     if (yukleniyor) {
         return (
             <View style={styles.orta}>
-                <ActivityIndicator size="large" />
+                <ActivityIndicator size="large" color="#E8812E" />
             </View>
         );
     }
@@ -63,16 +63,22 @@ export default function DetayEkrani({ route }) {
         <ScrollView contentContainerStyle={styles.kap}>
             <Text style={styles.baslik}>{irk}</Text>
 
-            <Button
-                title={kayitli ? 'Kaydı kaldır' : 'Kaydet'}
+            <TouchableOpacity
+                style={[styles.buton, kayitli && styles.butonKayitli]}
                 onPress={kaydetVeyaKaldir}
-            />
+            >
+                <Text style={styles.butonYazi}>{kayitli ? 'Kaydı kaldır' : 'Kaydet'}</Text>
+            </TouchableOpacity>
 
             <Text style={styles.altBaslik}>Alt Irklar ({altIrklar.length})</Text>
             {altIrklar.length === 0 ? (
-                <Text>Bu ırkın alt ırkı yok.</Text>
+                <Text style={styles.yazi}>Bu ırkın alt ırkı yok.</Text>
             ) : (
-                altIrklar.map((alt) => <Text key={alt}>• {alt}</Text>)
+                <View style={styles.altSatir}>
+                    {altIrklar.map((alt) => (
+                        <Text key={alt} style={styles.altEtiket}>🐾 {alt}</Text>
+                    ))}
+                </View>
             )}
             <Text style={styles.altBaslik}>Fotoğraflar</Text>
             {fotolar.map((url) => (
@@ -83,9 +89,15 @@ export default function DetayEkrani({ route }) {
 }
 
 const styles = StyleSheet.create({
-    orta: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-    kap: { padding: 16 },
-    baslik: { fontSize: 24, fontWeight: 'bold', textTransform: 'capitalize' },
-    altBaslik: { fontSize: 18, fontWeight: 'bold', marginTop: 16, marginBottom: 8 },
-    foto: { width: '100%', height: 250, borderRadius: 8, marginBottom: 12, backgroundColor: '#e8e8e8' },
+    orta: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFF8EC' },
+    kap: { padding: 16, flexGrow: 1, backgroundColor: '#FFF8EC' },
+    baslik: { fontSize: 26, fontWeight: 'bold', textTransform: 'capitalize', color: '#4A3222', textAlign: 'center', marginBottom: 12 },
+    buton: { backgroundColor: '#E8812E', paddingVertical: 12, borderRadius: 12, alignItems: 'center', borderWidth: 2, borderColor: '#8B5E3C' },
+    butonKayitli: { backgroundColor: '#B5835A' },
+    butonYazi: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+    altBaslik: { fontSize: 18, fontWeight: 'bold', marginTop: 20, marginBottom: 8, color: '#4A3222' },
+    yazi: { color: '#4A3222' },
+    altSatir: { flexDirection: 'row', flexWrap: 'wrap' },
+    altEtiket: { color: '#4A3222', borderWidth: 2, borderColor: '#8B5E3C', borderRadius: 12, paddingVertical: 4, paddingHorizontal: 10, marginRight: 8, marginBottom: 8, backgroundColor: '#FFFDF8', textTransform: 'capitalize' },
+    foto: { width: '100%', height: 250, borderRadius: 12, marginBottom: 12, backgroundColor: '#FFFDF8', borderWidth: 2, borderColor: '#8B5E3C' },
 });
