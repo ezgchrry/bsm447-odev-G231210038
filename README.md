@@ -4,7 +4,10 @@ BSM447 Mobil Uygulama Geliştirme dönem ödevi.
 
 **Konu:** K33 Köpek Irkları (varyant c: L–P ile başlayan ırklar)  
 **API:** [Dog CEO](https://dog.ceo/dog-api/)  
-**Teknolojiler:** React Native, Expo, React Navigation, AsyncStorage  
+**Teknolojiler:** React Native, Expo, React Navigation, AsyncStorage   
+**Öğrenci no:** G231210038  
+**Ek kural:** 10 · Sekme rozeti (Kaydedilenler sekmesinde kayıt sayısı)  
+**Kalıcı veri:** AsyncStorage  
 
 ## Özellikler
 - **Liste:** L–P ile başlayan ırklar, alt ırk sayısıyla birlikte. Büyük/küçük harfe duyarsız arama.
