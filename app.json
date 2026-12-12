@@ -13,13 +13,19 @@
       "adaptiveIcon": {
         "backgroundColor": "#FFF8EC",
         "foregroundImage": "./assets/icon.png"
-      }
+      },
+      "package": "com.ezgchrry.bsm447odevG231210038"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f55cc511-422a-48ce-9d2c-5b856c5a0683"
+      }
+    }
   }
 }
